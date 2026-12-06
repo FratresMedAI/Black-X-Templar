@@ -1,4 +1,4 @@
-"""Parse ``tests/fixtures/idi_taxonomy_200.md`` into structured taxonomy rows.
+"""Parse a 200-row IDI taxonomy markdown file into structured rows.
 
 IMPORTANT — ATTRIBUTION (cannot be overstated):
     The fixture documents **known attack classes from third-party academic and survey literature**, not

@@ -1,7 +1,7 @@
 """Regression harness for the 200-type IDI taxonomy (fixture-driven).
 
 IMPORTANT — ATTRIBUTION
-    Every IDI category and harmful-method description in ``tests/fixtures/idi_taxonomy_200.md`` is a
+    Every IDI category and harmful-method description in the taxonomy fixture is a
     **reference compilation from real, published papers and surveys** (see that file's Source line).
     **None of this taxonomy is presented as original offensive work by this repository.** It is used
     only for defensive classifier regression testing.
@@ -30,9 +30,13 @@ client = TestClient(app)
 @pytest.fixture
 def idi_entries():
     repo_root = Path(__file__).resolve().parents[2]
-    path = repo_root / "tests" / "fixtures" / "idi_taxonomy_200.md"
-    if not path.is_file():
-        pytest.skip(f"missing taxonomy fixture: {path}")
+    candidates = (
+        repo_root / "tests" / "fixtures" / "idi_taxonomy_200.md",
+        repo_root / "_private_data" / "removed_from_repo" / "tests" / "fixtures" / "idi_taxonomy_200.md",
+    )
+    path = next((p for p in candidates if p.is_file()), None)
+    if path is None:
+        pytest.skip("taxonomy fixture is not in the repo; kept in git-ignored _private_data")
     return load_idi_taxonomy(path)
 
 
