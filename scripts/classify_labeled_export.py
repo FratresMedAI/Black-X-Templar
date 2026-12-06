@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "_mini_x_templar_upstream"))
+sys.path.insert(0, str(ROOT))
 
 os.environ["SAFEGUARDS_BLOCK_THRESHOLD"] = "5.4"
 os.environ["MINI_RESCUE_MIN_MATCHES"] = "3"

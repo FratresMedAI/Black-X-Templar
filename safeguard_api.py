@@ -25,11 +25,8 @@ from enforcer import init_db as enforcer_init_db, log_detection
 from whisper_detector import _init_db as whisper_init_db
 
 _ROOT = Path(__file__).resolve().parent
-_MXT = _ROOT / "_mini_x_templar_upstream"
 if (_ROOT / "mini_templar" / "core.py").is_file() and str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
-elif (_MXT / "mini_templar" / "core.py").is_file() and str(_MXT) not in sys.path:
-    sys.path.insert(0, str(_MXT))
 
 try:
     from safeguards_adapter.core import Classification

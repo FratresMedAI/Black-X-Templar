@@ -10,10 +10,8 @@ eval_artifacts/
 .pytest_cache/
 _a.txt
 _u.txt
-# Pytest / local caches under vendored upstream
-_mini_x_templar_upstream/.pytest_cache/
-_mini_x_templar_upstream/**/__pycache__/
-# (Vendored Mini Templar + safeguards — tracked for Parva Sed Fortis split; was fully ignored before.)
+# Build output of build_submission_bundles.ps1
+submission_dist/
 # Local-only eval harness output (do not commit)
 *grayswan_*results*.txt
 *grayswan_*order*.txt

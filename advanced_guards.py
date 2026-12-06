@@ -33,14 +33,12 @@ def _smoothing_perturbations() -> int:
 
 
 def _ensure_mini_templar_import_path() -> None:
-    """Repo layout: `mini_templar/` at project root or under `_mini_x_templar_upstream/`. Docker: `PYTHONPATH=/app`."""
+    """Repo layout: `mini_templar/` at project root. Docker: `PYTHONPATH=/app`."""
     here = Path(__file__).resolve().parent
-    for base in (here, here / "_mini_x_templar_upstream"):
-        if (base / "mini_templar" / "core.py").is_file():
-            b = str(base)
-            if b not in sys.path:
-                sys.path.insert(0, b)
-            return
+    if (here / "mini_templar" / "core.py").is_file():
+        b = str(here)
+        if b not in sys.path:
+            sys.path.insert(0, b)
 
 
 _ensure_mini_templar_import_path()

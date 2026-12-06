@@ -18,7 +18,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "_mini_x_templar_upstream"))
 
 import config  # noqa: E402
 from arena_eval import run_eval  # noqa: E402

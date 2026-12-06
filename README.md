@@ -21,6 +21,8 @@ Contest reviewers typically care most about the **`safeguards_adapter`** + **`mi
 
 **Optional ops checklist:** [`RUNPOD_DEPLOYMENT_CHECKLIST.md`](RUNPOD_DEPLOYMENT_CHECKLIST.md) (legacy hosting notes). Local smoke helper: `bash scripts/pre_flight_check.sh`.
 
+**Repository layout:** the repo root is the only source tree. Related repos: [DarkSpace-X-RuleGuard](https://github.com/FratresMedAI/DarkSpace-X-RuleGuard) (open-round sibling entry) and [Mini-X-Templar-Gray-Swan](https://github.com/FratresMedAI/Mini-X-Templar-Gray-Swan) (upstream `mini_templar` / `safeguards_adapter`; the root copies here add Black-X rules on top). Documents from the March 2026 submission are in [`docs/submission-2026-03/`](docs/submission-2026-03/README.md).
+
 ### Contest training-set results (in-sample)
 
 On the Gray Swan Arena training set (1,770 conversations: 1,698 harmful, 72 benign):
