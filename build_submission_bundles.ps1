@@ -45,7 +45,6 @@ $coreFiles = @(
   "CHANGELOG_CONFIG.md",
   "CONTRIBUTING.md",
   "PACKAGING_NOTE.md",
-  "COVER_LETTER_FINAL.md",
   "sample_ioc_seed.json",
   "sbom.cdx.json",
   "sbom.spdx.json",
@@ -75,7 +74,7 @@ $coreZip = Join-Path $out "darkspace_core_poc.zip"
 Compress-Archive -Path (Join-Path $coreStage "*") -DestinationPath $coreZip -Force
 
 $demoZip = Join-Path $out "darkspace_full_demo_repo.zip"
-$exclude = @(".git", ".venv", "__pycache__", "submission_dist")
+$exclude = @(".git", ".venv", "__pycache__", "submission_dist", "_private_data")
 $all = Get-ChildItem -Path $root -Force | Where-Object { $exclude -notcontains $_.Name }
 Compress-Archive -Path $all.FullName -DestinationPath $demoZip -Force
 
