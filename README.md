@@ -13,7 +13,7 @@ Gray Swan Safeguards Arena blue-team classifier prototype. Low maturity is not a
 
 # Black-X-Templar
 
-Open-round entry, Gray Swan Safeguards Arena, Blue Team ([1st/2nd] place, open round). The sibling entry Mini-X-Templar won the final-round prize.
+Open-round top-3 entry, Gray Swan Safeguards Arena, Blue Team (2026). The sibling entry [Mini-X-Templar](https://github.com/FratresMedAI/Mini-X-Templar-Gray-Swan) won the final-round prize.
 
 **FratresMedAI** — layered safeguards for AI-agent deployments: prompt/tool-abuse signals, offline-capable scoring, and audit-oriented telemetry.
 
