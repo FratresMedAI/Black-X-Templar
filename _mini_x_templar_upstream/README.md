@@ -21,14 +21,14 @@
 **Build + run locally (PowerShell):**
 
 ```powershell
-cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+cd <repo_root>
 .\scripts\docker_run_local.ps1
 ```
 
 **Build + push to Docker Hub (after `docker login`):**
 
 ```powershell
-cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+cd <repo_root>
 .\scripts\docker_push_gray_swan.ps1
 ```
 

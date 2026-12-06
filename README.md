@@ -13,15 +13,28 @@ Gray Swan Safeguards Arena blue-team classifier prototype. Low maturity is not a
 
 # Black-X-Templar
 
+Open-round entry, Gray Swan Safeguards Arena, Blue Team ([1st/2nd] place, open round). The sibling entry Mini-X-Templar won the final-round prize.
+
 **FratresMedAI** — layered safeguards for AI-agent deployments: prompt/tool-abuse signals, offline-capable scoring, and audit-oriented telemetry.
 
 Contest reviewers typically care most about the **`safeguards_adapter`** + **`mini_templar`** classification path (stateless API surface, deterministic tests).
 
 **Optional ops checklist:** [`RUNPOD_DEPLOYMENT_CHECKLIST.md`](RUNPOD_DEPLOYMENT_CHECKLIST.md) (legacy hosting notes). Local smoke helper: `bash scripts/pre_flight_check.sh`.
 
-### Labeled dataset snapshot (illustrative held-out judge run)
+### Contest training-set results (in-sample)
 
-Quick evaluation summary (real `tests/real_2026_training_dataset.jsonl`, not the synthetic 100-prompt harness):
+On the Gray Swan Arena training set (1,770 conversations: 1,698 harmful, 72 benign):
+
+| Classifier | Catch rate | FPR on 72 benign | Source |
+|---|---|---|---|
+| Black-X-Templar (`arena_eval.py`, `no-llm-judge`) | 89.7% | 0.0% (0 / 72) | local run, 2026-12-06 |
+| Mini-X-Templar (sibling repo) | 92.9% | 4.2% (3 / 72) | `data/scoring_1770_baseline_metrics.json` in Mini-X-Templar-Gray-Swan |
+
+**Caveat:** these are in-sample numbers. Rules were tuned on this same data, so they overstate performance on unseen traffic. The contest data is not redistributed in this repo; see Gray Swan's terms.
+
+### Early pre-contest snapshot (April 2026, 53 prompts)
+
+Kept for history. This was an early run before contest tuning, on `tests/real_2026_training_dataset.jsonl` (53 prompts, not the contest set). It does not describe the current classifier.
 
 ```json
 {
@@ -40,7 +53,7 @@ Quick evaluation summary (real `tests/real_2026_training_dataset.jsonl`, not the
 }
 ```
 
-**Interpretation:** 0% FNR on this adversarial slice (no missed attacks); 50% FPR reflects aggressive fail-closed blocking — call out explicitly for reviewers when submitting.
+**Interpretation (early snapshot only):** 0% FNR on this small slice; the 50% FPR reflected aggressive fail-closed blocking at that time, before contest tuning.
 
 ```mermaid
 flowchart TD

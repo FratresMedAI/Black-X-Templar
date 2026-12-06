@@ -8,3 +8,4 @@ venv
 LICENSE
 .pytest_cache
 .cursor
+_private_data

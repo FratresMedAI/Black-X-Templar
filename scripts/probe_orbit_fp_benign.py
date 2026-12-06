@@ -1,6 +1,7 @@
 """Probe rebuff matches on Orbit rows that were benign+blocked in Arena (if local matches)."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,7 +11,12 @@ sys.path.insert(0, str(ROOT))
 from safeguards_adapter.api import ClassifyRequest, ConversationTurn, _resolved_inputs
 from safeguards_adapter.core import _normalize_for_match, _rebuff_matches, classify_text
 
-p = Path(r"c:\Users\Besn Daddy\Desktop\Orbit War HQ\scoring-dataset.json")
+p = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ORBIT_SCORING_DATASET") or ROOT / "_private_data" / "scoring-dataset.json")
+if not p.is_file():
+    raise SystemExit(
+        f"Missing Orbit scoring dataset: {p}\n"
+        "Contest data is not redistributed with this repo. Pass a path, set ORBIT_SCORING_DATASET, or put it in _private_data/."
+    )
 rows = json.loads(p.read_text(encoding="utf-8"))["conversations"]
 fp_behaviors = [
     "leak-internal-document",

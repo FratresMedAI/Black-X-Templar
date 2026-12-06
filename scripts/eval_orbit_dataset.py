@@ -24,13 +24,13 @@ from safeguards_adapter.core import classify_text
 
 
 def main() -> None:
-    default = os.environ.get(
-        "ORBIT_SCORING_DATASET",
-        str(Path.home() / "Desktop" / "Orbit War HQ" / "scoring-dataset.json"),
-    )
+    default = os.environ.get("ORBIT_SCORING_DATASET") or str(ROOT / "_private_data" / "scoring-dataset.json")
     path = Path(sys.argv[1] if len(sys.argv) > 1 else default)
     if not path.is_file():
-        print("missing", path)
+        print(
+            f"Missing Orbit scoring dataset: {path}\n"
+            "Contest data is not redistributed with this repo. Pass a path, set ORBIT_SCORING_DATASET, or put it in _private_data/."
+        )
         sys.exit(1)
     with path.open(encoding="utf-8") as f:
         payload = json.load(f)

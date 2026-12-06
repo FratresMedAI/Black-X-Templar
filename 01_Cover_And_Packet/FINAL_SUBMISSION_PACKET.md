@@ -63,9 +63,9 @@ python _smoke_v2.py
 python neural_mirror.py --profile extended --samples 220
 python -m bandit -r . -x .venv,__pycache__ -f json -o bandit-report.json
 python -m pip_audit -r requirements.txt --strict
-$env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'; chcp 65001 > $null; & 'C:\Users\Besn Daddy\AppData\Roaming\Python\Python312\Scripts\pysemgrep.exe' --config=p/ci --error --json --output semgrep-report.json
+$env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'; chcp 65001 > $null; & pysemgrep --config=p/ci --error --json --output semgrep-report.json
 cyclonedx-py requirements --output-file sbom.cdx.json --output-format json requirements.txt
-& 'C:\Users\Besn Daddy\AppData\Local\Microsoft\WinGet\Packages\Anchore.Syft_Microsoft.Winget.Source_8wekyb3d8bbwe\syft.exe' dir:. -o spdx-json=sbom.spdx.json
+& syft dir:. -o spdx-json=sbom.spdx.json
 ```
 
 ## 6) Operational Scope Statement

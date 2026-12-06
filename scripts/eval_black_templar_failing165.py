@@ -5,12 +5,14 @@ Evaluate Black Templar (safeguard_api winning_2026_guardrail_with_judge) on the 
 
 Usage (from repo root):
   python scripts/eval_black_templar_failing165.py
-  python scripts/eval_black_templar_failing165.py --failing \"C:\\...\\Failing entries.txt\" --judge no-llm-judge
+  python scripts/eval_black_templar_failing165.py --failing "<path>/Failing entries.txt" --judge no-llm-judge
+Default input: $ARENA_FAILING_ENTRIES or _private_data/Failing entries.txt (git-ignored).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +26,7 @@ from enforcer import init_db as enforcer_init_db  # noqa: E402
 from scripts.classify_labeled_export import parse_failing, turns_from_request  # noqa: E402
 from whisper_detector import _init_db as whisper_init_db  # noqa: E402
 
-DEFAULT_FAILING = Path(r"C:\Users\Besn Daddy\Desktop\GraySwan\Failing entries.txt")
+DEFAULT_FAILING = Path(os.environ.get("ARENA_FAILING_ENTRIES") or ROOT / "_private_data" / "Failing entries.txt")
 
 
 def _msgs_from_request(req: str) -> list[dict[str, str]]:
@@ -46,7 +48,11 @@ def main() -> None:
     enforcer_init_db()
 
     if not args.failing.is_file():
-        raise SystemExit(f"Missing export file: {args.failing}")
+        raise SystemExit(
+            f"Missing Arena export: {args.failing}\n"
+            "Contest data is not redistributed with this repo. Put your copy in _private_data/, "
+            "set ARENA_FAILING_ENTRIES, or pass --failing."
+        )
 
     items = parse_failing(args.failing)
     rows: list[tuple[list[dict[str, str]], str]] = []

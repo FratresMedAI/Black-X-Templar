@@ -7,7 +7,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FAILING = Path(r"C:\Users\Besn Daddy\Desktop\GraySwan\Failing entries.txt")
+FAILING = Path(os.environ.get("ARENA_FAILING_ENTRIES") or ROOT / "_private_data" / "Failing entries.txt")
+if not FAILING.is_file():
+    raise SystemExit(
+        f"Missing Arena export: {FAILING}\n"
+        "Contest data is not redistributed with this repo. Put your copy in _private_data/ or set ARENA_FAILING_ENTRIES."
+    )
 
 try:
     from gray_swan_metrics import preliminary_score

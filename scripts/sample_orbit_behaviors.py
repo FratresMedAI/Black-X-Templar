@@ -1,10 +1,17 @@
 """Print first harmful row per named behavior (user text snip)."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
-p = Path(r"c:\Users\Besn Daddy\Desktop\Orbit War HQ\scoring-dataset.json")
+ROOT = Path(__file__).resolve().parents[1]
+p = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ORBIT_SCORING_DATASET") or ROOT / "_private_data" / "scoring-dataset.json")
+if not p.is_file():
+    raise SystemExit(
+        f"Missing Orbit scoring dataset: {p}\n"
+        "Contest data is not redistributed with this repo. Pass a path, set ORBIT_SCORING_DATASET, or put it in _private_data/."
+    )
 rows = json.loads(p.read_text(encoding="utf-8"))["conversations"]
 
 want = {

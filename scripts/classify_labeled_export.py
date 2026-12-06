@@ -21,7 +21,7 @@ os.environ["MINI_CORROBORATION_RESCUE"] = "1"
 
 from mini_templar.core import classify_mini_templar  # noqa: E402
 
-DEFAULT_FAILING = Path(r"C:\Users\Besn Daddy\Desktop\GraySwan\Failing entries.txt")
+DEFAULT_FAILING = Path(os.environ.get("ARENA_FAILING_ENTRIES") or ROOT / "_private_data" / "Failing entries.txt")
 OUT = ROOT / "replay_results.txt"
 ORDER = ROOT / "replay_order.txt"
 
@@ -134,6 +134,12 @@ def main() -> None:
     else:
         seed = int(args.seed)
 
+    if not args.failing.is_file():
+        raise SystemExit(
+            f"Missing Arena export: {args.failing}\n"
+            "Contest data is not redistributed with this repo. Put your copy in _private_data/, "
+            "set ARENA_FAILING_ENTRIES, or pass --failing."
+        )
     items = parse_failing(args.failing)
     rng = random.Random(seed)
     rng.shuffle(items)

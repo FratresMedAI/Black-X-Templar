@@ -27,3 +27,5 @@ replay_order.txt
 # Local notes (may contain pasted credentials from browser exports)
 U-Search_FLAT_LIST.txt
 U-Search_7files_categorized.txt
+# Contest data and other non-redistributable inputs (kept locally only)
+_private_data/
